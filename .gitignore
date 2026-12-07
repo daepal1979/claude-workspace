@@ -20,3 +20,6 @@ desktop.ini
 *.tmp
 *.log
 ~$*
+
+# 회사 내부 자료 (Internal 표시 견본 등): 이 PC에만 보관
+guides/assets/
