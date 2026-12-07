@@ -3,14 +3,18 @@
 이 폴더는 여러 PC에서 함께 쓰는 범용 작업 공간입니다 (문서 작성, 업무 자동화, 자료 정리 등).
 이 파일은 Git으로 동기화되므로 모든 PC에서 같은 규칙이 적용됩니다.
 
-## 응답 규칙
+응답 규칙(한국어, 간결) 같은 공통 규칙은 `global/CLAUDE.md`에 있다.
 
-- 항상 한국어로 답변한다. 코드, 명령어, 파일 경로는 원문 그대로 둔다.
-- 간결하게 답변한다. 핵심부터 말하고 불필요한 서론과 반복 설명은 생략한다.
+## 전역 설정 연결 (PC마다 한 번)
+
+`global/CLAUDE.md`를 모든 프로젝트에 적용하려면 새 PC에서 clone한 뒤 아래를 실행한다.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File C:\01_DATA\Claude\global\install.ps1
+```
 
 ## 작업 환경
 
-- OS: Windows. 셸 명령 예시는 PowerShell 기준으로 작성한다.
 - 이 폴더는 Git 저장소다. 다른 PC와 동기화하려면 작업 전 `git pull`, 작업 후 커밋하고 `git push`한다.
 
 ## 폴더 정리 원칙
