@@ -1,0 +1,22 @@
+# Claude Code 개인 설정 (PC별, 공유하지 않음)
+CLAUDE.local.md
+.claude/settings.local.json
+
+# 비밀 정보
+.env
+.env.*
+*.key
+*.pem
+credentials*.json
+
+# OS / 에디터
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# 임시 파일
+*.tmp
+*.log
+~$*
