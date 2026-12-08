@@ -3,35 +3,33 @@
 이 폴더는 여러 PC에서 함께 쓰는 범용 작업 공간입니다 (문서 작성, 업무 자동화, 자료 정리 등).
 이 파일은 Git으로 동기화되므로 모든 PC에서 같은 규칙이 적용됩니다.
 
-응답 규칙(한국어, 간결) 같은 공통 규칙은 `global/CLAUDE.md`에 있다.
+응답 규칙, 저장소 동기화, 문서 작성 절차(가이드 선택 → 문답 → 정리본 → 확답 → 생성), AI 흔적 제거 규칙은
+`global/CLAUDE.md`에 있고 모든 프로젝트에 적용된다. 이 파일에는 이 폴더에서만 쓰는 규칙을 둔다.
 
-## 업무 가이드 선택 (중요)
+## 새 PC 설정 (PC마다 한 번)
 
-사용자가 문서 작성이나 작업 같은 업무를 요청하면, 작업을 시작하기 전에 먼저 아래를 한다.
+1. git이 없으면 설치한다. 관리자 권한이 없으면 Portable Git을 `%LOCALAPPDATA%\Programs\PortableGit`에 푼다.
+2. 저장소를 `C:\01_DATA\Claude`에 clone한다.
 
-1. `guides/` 폴더의 `.md` 파일 목록을 확인한다 (`README.md` 제외).
-2. 각 파일 머리말의 `name`과 `description`을 선택지로 보여주고 "어떤 가이드를 기반으로 작성할까요?"라고 묻는다. 선택지에는 "가이드 없이 진행"도 넣는다.
-3. 사용자가 고른 가이드 파일을 끝까지 읽고, 그 규칙에 맞춰 작업한다.
+```powershell
+git clone https://github.com/daepal1979/claude-workspace.git C:\01_DATA\Claude
+```
 
-묻지 않는 경우:
-- 단순 질문, 설명 요청, 대화
-- 사용자가 요청에서 이미 가이드를 지정한 경우 (예: "보고서 가이드로 써줘")
-- 같은 작업의 후속 수정 요청 (이미 고른 가이드를 계속 쓴다)
-
-## 전역 설정 연결 (PC마다 한 번)
-
-`global/CLAUDE.md`를 모든 프로젝트에 적용하려면 새 PC에서 clone한 뒤 아래를 실행한다.
+3. `global/CLAUDE.md`를 모든 프로젝트에 적용한다.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File C:\01_DATA\Claude\global\install.ps1
 ```
 
+4. 회사 양식 파일(예: KPI 보고서용 PPT 양식)은 Git에 없으므로 그 PC에 따로 둔다. 경로는 각 가이드에 적혀 있다.
+
 ## 작업 환경
 
-- 이 폴더는 Git 저장소다. 다른 PC와 동기화하려면 작업 전 `git pull`, 작업 후 커밋하고 `git push`한다.
+- 이 폴더는 Git 저장소다. 작업 전 `git pull`, 작업 후 커밋하고 `git push`한다.
 
 ## 폴더 정리 원칙
 
 - 작업별로 하위 폴더를 만들어 정리한다 (예: `docs/`, `scripts/`, `data/`).
 - 비밀번호, API 키, `.env` 같은 비밀 정보는 커밋하지 않는다 (`.gitignore` 참고).
+- 회사 내부 자료는 `guides/assets/`에 두면 Git에 올라가지 않는다. 이 저장소는 공개 저장소다.
 - PC마다 다른 개인 설정은 `CLAUDE.local.md`에 적는다 (Git에 올라가지 않음).
